@@ -107,15 +107,7 @@ resource "aws_security_group" "byuisg" {
     # cidr_blocks = ["157.201.0.0/16"]
     cidr_blocks = ["0.0.0.0/0"]
   }
-    ingress {
-    description = "RDP"
-    from_port = 3389
-    to_port = 3389
-    protocol = "tcp"
-    # Allow only the BYUI network to SSH in
-    # cidr_blocks = ["157.201.0.0/16"]
-    cidr_blocks = ["0.0.0.0/0"]
-  }
+
   egress {
     from_port = 0
     to_port = 0
@@ -145,8 +137,9 @@ resource "aws_security_group" "rds_sg" {
 
 # Create an EC2 instance Amazon Linux 2 with MATE ami-005b11f8b84489615
 # Virginia ami-007855ac798b5175e
+# AWS Linux 2023 ami-000d209a4fc9822c4
 resource "aws_instance" "awslinx_hostrdp" {
-  ami = "ami-005b11f8b84489615"
+  ami = "ami-000d209a4fc9822c4"
   instance_type = "t3.micro"
   key_name = aws_key_pair.server_key.key_name
   vpc_security_group_ids = [aws_security_group.byuisg.id]
