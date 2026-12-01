@@ -37,7 +37,7 @@ terraform apply -auto-approve
 cd ..
 
 # Download the script to connect via ssh and give execute permissions to this file: chmod a+x run.sh
-curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/run201.sh && chmod a+x run201.sh
+curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/scripts/helpers/run201.sh && chmod a+x run201.sh
 
 echo "If you have trouble connecting, wait a minute and try ./run.sh again."
 echo "To get the password for windows, run this below but replace the instance id with your instance id."

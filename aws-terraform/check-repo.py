@@ -23,13 +23,18 @@ LAUNCHERS = {
 def static_checks(live):
     errors = []
     targets = set()
-    for script in sorted(ROOT.glob('*.sh')):
+    for script in sorted(ROOT.rglob('*.sh')):
         p = subprocess.run(['/bin/bash', '-n', str(script)], capture_output=True, text=True)
         if p.returncode:
             errors.append(f'{script.name}: {p.stderr.strip()}')
         for line in script.read_text().splitlines():
             if not line.lstrip().startswith('#'):
                 targets.update(re.findall(re.escape(BASE) + r'([a-zA-Z0-9_./-]+\.(?:sh|tf))\b', line))
+    for folder in ('helpers', 'maintenance'):
+        for canonical in (ROOT / 'scripts' / folder).glob('*.sh'):
+            old = ROOT / canonical.name
+            if not old.is_file() or canonical.read_bytes() != old.read_bytes():
+                errors.append(f'Compatibility copy differs: {canonical.name}')
     for target in sorted(targets):
         if not (ROOT / target).is_file():
             errors.append(f'Missing repository target: {target}')
@@ -45,7 +50,7 @@ def static_checks(live):
 
         with ThreadPoolExecutor(max_workers=5) as pool:
             errors.extend(err for err in pool.map(check, sorted(targets)) if err)
-    print(f'Checked {len(list(ROOT.glob("*.sh")))} shell files and {len(targets)} distinct public download targets.')
+    print(f'Checked {len(list(ROOT.rglob("*.sh")))} shell files and {len(targets)} distinct public download targets.')
     return errors
 
 

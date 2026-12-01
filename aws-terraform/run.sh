@@ -79,10 +79,10 @@ echo “openssl req -x509 -sha384 -newkey rsa:4096 -nodes -subj "/C=US/ST=ID/L=R
 read -p "Pausing for 45 seconds for the server to initialize. If it fails, try ./run.sh again after a minute." -t 45
 
 #Download update script
-curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/update.sh && chmod a+x update.sh
+curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/scripts/helpers/update.sh && chmod a+x update.sh
 
 #Download file to connect to juice shop
-curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/connect.sh && chmod a+x connect.sh
+curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/scripts/helpers/connect.sh && chmod a+x connect.sh
 
 # Copy the key to the internal IP VM
 scp -i private_key.pem private_key.pem "ec2-user@$selected_ip:/home/ec2-user/private_key.pem"
