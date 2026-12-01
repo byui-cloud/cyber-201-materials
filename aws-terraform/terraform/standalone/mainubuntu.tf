@@ -1,9 +1,5 @@
 # Find the IP using: aws ec2 describe-network-interfaces
-# SSH into the instance after it is ready (replace the IP): ssh -i ../private_key.pem ec2-user@44.202.5.12
-# To RDP, you need to set the password and create a new key on the ec2-user after you ssh in:
-# sudo passwd ec2-user
-# sudo openssl req -x509 -sha384 -newkey rsa:3072 -nodes -keyout /etc/xrdp/key.pem -out /etc/xrdp/cert.pem -days 365
-
+# SSH into the instance after it is ready (replace the IP): ssh -i ../private_key.pem ubuntu@44.202.5.12
 # Configure the AWS Provider
 provider "aws" {
   region = "us-east-1"
@@ -40,15 +36,6 @@ resource "aws_security_group" "byuisg" {
     # cidr_blocks = ["157.201.0.0/16"]
     cidr_blocks = ["0.0.0.0/0"]
   }
-    ingress {
-    description = "RDP"
-    from_port = 3389
-    to_port = 3389
-    protocol = "tcp"
-    # Allow only the BYUI network to SSH in
-    # cidr_blocks = ["157.201.0.0/16"]
-    cidr_blocks = ["0.0.0.0/0"]
-  }
   egress {
     from_port = 0
     to_port = 0
@@ -60,15 +47,15 @@ resource "aws_security_group" "byuisg" {
   }
 }
 
-# Create an EC2 instance Amazon Linux 2 with MATE ami-005b11f8b84489615
-# Virginia ami-007855ac798b5175e
-resource "aws_instance" "awslinx_host" {
-  ami = "ami-005b11f8b84489615"
-  instance_type = "t2.micro"
+# Create an EC2 instance running Ubuntu 26.04 LTS
+# Virginia ami-02fffd5f990bcc920
+resource "aws_instance" "ubuntu_host" {
+  ami = "ami-02fffd5f990bcc920"
+  instance_type = "t3.micro"
   key_name = aws_key_pair.server_key.key_name
   vpc_security_group_ids = [aws_security_group.byuisg.id]
   associate_public_ip_address = "true"
   tags = {
-    Name = "awslinx_host"
+    Name = "ubuntu_host"
   }
 }

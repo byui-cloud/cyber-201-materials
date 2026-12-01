@@ -16,7 +16,7 @@ sudo yum -y install terraform
 curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/scripts/maintenance/terminate.sh && chmod a+x terminate.sh
 
 #Script to add more vms later
-curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/addvm.sh && chmod a+x addvm.sh
+curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/scripts/addons/addvm.sh && chmod a+x addvm.sh
 
 mkdir byuieast
 cd byuieast
@@ -31,20 +31,20 @@ Enter the number of your choice: " tf_option
 
 case $tf_option in
     1)
-        tf_file="https://byui-cloud.github.io/cyber-201-materials/aws-terraform/mainawslinux.tf"
+        tf_file="https://byui-cloud.github.io/cyber-201-materials/aws-terraform/terraform/standalone/mainawslinux.tf"
         ;;
     2)
-        tf_file="https://byui-cloud.github.io/cyber-201-materials/aws-terraform/mainubuntu.tf"
+        tf_file="https://byui-cloud.github.io/cyber-201-materials/aws-terraform/terraform/standalone/mainubuntu.tf"
         ;;
     3)
-        tf_file="https://byui-cloud.github.io/cyber-201-materials/aws-terraform/mainbastionjuicebox2.tf"
+        tf_file="https://byui-cloud.github.io/cyber-201-materials/aws-terraform/terraform/base/mainbastionjuicebox2.tf"
         ;;
     4)
-        tf_file="https://byui-cloud.github.io/cyber-201-materials/aws-terraform/mainawslinuxwithrdsmysql.tf"
+        tf_file="https://byui-cloud.github.io/cyber-201-materials/aws-terraform/terraform/standalone/mainawslinuxwithrdsmysql.tf"
         ;;        
     5)
         echo "Look at some .tf files listed here: https://github.com/byui-cloud/cyber-201-materials/tree/main/aws-terraform"
-        echo "ex: https://byui-cloud.github.io/cyber-201-materials/aws-terraform/maindebian.tf (user: admin)"
+        echo "ex: https://byui-cloud.github.io/cyber-201-materials/aws-terraform/terraform/standalone/maindebian.tf (user: admin)"
         read -p "Enter the URL to a .tf file: " tf_file
         ;;
     *)
