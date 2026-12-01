@@ -9,10 +9,9 @@ fi
 cat >&2 <<'WARNING'
 WARNING: This is destructive. Use only in a dedicated, disposable lab account.
 
-The AWS CLI portion attempts to delete network interfaces and release Elastic
-IPs across the active AWS account and region, not just in the lab VPC. It also
-attempts to terminate matching EC2 instances and delete matching security groups
-and VPC resources. Unrelated workloads may be affected.
+The AWS CLI portion attempts to terminate EC2 instances with lab names in
+the active account and region. It attempts to delete Bastion and Internal
+security groups in VPCs tagged Name=team_vpc.
 
 Terraform will attempt to destroy resources managed by the local byuieast/
 workspace. This script also removes local Terraform state, SSH keys, and helper
@@ -76,21 +75,32 @@ for instance_name in "${instance_names[@]}"; do
 done >/dev/null
 
 
-# Remove 'Bastion' and 'Internal' security groups except the default
-
-# Get the list of VPC IDs
-vpc_ids=$(aws ec2 describe-vpcs --query 'Vpcs[*].VpcId' --output text)
-
-# Check if VPC IDs are found
-if [ -z "$vpc_ids" ]; then
-  echo "Error: No VPCs found or unable to retrieve VPC IDs."
+# Delete only the two lab security groups, and only inside VPCs tagged team_vpc.
+if ! vpc_ids=$(aws ec2 describe-vpcs --filters 'Name=tag:Name,Values=team_vpc' --query 'Vpcs[].VpcId' --output text); then
+  printf '%s\n' 'Unable to list VPCs tagged team_vpc.' >&2
   exit 1
 fi
 
-# Loop through each VPC ID
+status=0
 for vpc_id in $vpc_ids; do
-  echo "Processing VPC ID: $vpc_id"
-
-  # Delete Security Group 'Bastion' if it exists
-  bastion_group_id=$(aws ec2 describe-security-groups --filters "Name=vpc-id,Values=$vpc_id" "Name=group-name,Values=Bastion" --query 'SecurityGroups[0].GroupId' --output text 2>/dev/null)
-  if [ -n "$bastion_group_id" ]; then
+  [[ "$vpc_id" == vpc-* ]] || continue
+  for group_name in Bastion Internal; do
+    if ! group_ids=$(aws ec2 describe-security-groups \
+        --filters "Name=vpc-id,Values=$vpc_id" "Name=group-name,Values=$group_name" \
+        --query 'SecurityGroups[].GroupId' --output text); then
+      printf 'Unable to list security group %s in %s.\n' "$group_name" "$vpc_id" >&2
+      status=1
+      continue
+    fi
+    for group_id in $group_ids; do
+      [[ "$group_id" == sg-* ]] || continue
+      if aws ec2 delete-security-group --group-id "$group_id"; then
+        printf 'Deleted security group %s (%s) in %s.\n' "$group_name" "$group_id" "$vpc_id"
+      else
+        printf 'Unable to delete security group %s (%s) in %s.\n' "$group_name" "$group_id" "$vpc_id" >&2
+        status=1
+      fi
+    done
+  done
+done
+exit "$status"
