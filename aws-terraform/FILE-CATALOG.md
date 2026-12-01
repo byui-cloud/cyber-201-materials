@@ -1,0 +1,51 @@
+# AWS Terraform file catalog
+
+Paths below are relative to `aws-terraform/`. **Built-in** means an active launcher downloads or runs the file, not that every option has been verified on AWS. **Manual** means the file is used independently or supplied as a custom template. **Review** means no built-in launcher selects it; it may still be linked from Canvas or other course materials.
+
+## Student entry points
+
+| File | Status | Role |
+| --- | --- | --- |
+| `README.md` | Documentation | Deployment, AMI IDs, and plan-only instructions |
+| `build.sh` | Built-in | Main menu; selects a built-in template or accepts a custom URL |
+| `build201.sh` | Built-in | Virginia base configuration |
+| `buildwest.sh` | Built-in | Oregon base configuration |
+| `addvm.sh` | Built-in | Virginia add-ons and custom URL |
+| `addwestvm.sh` | Built-in | Oregon add-ons and custom URL |
+
+## Terraform templates
+
+| Files | Status | Proposed maintained folder |
+| --- | --- | --- |
+| `mainubuntu.tf`, `mainawslinux.tf`, `mainawslinuxwithrdsmysql.tf` | Built-in through `build.sh` | `terraform/standalone/` |
+| `maindebian.tf`, `mainsuse.tf` | Manual; documented standalone choices | `terraform/standalone/` |
+| `mainbastionjuicebox2.tf`, `mainbastionjuiceboxwest.tf` | Built-in regional bases | `terraform/base/` |
+| `addvms/ubuntu.tf`, `addvms/windows.tf`, `addvms/dc6.tf` | Built-in Virginia add-ons | `terraform/addons/us-east-1/` |
+| `addvms/ubuntuwest.tf`, `addvms/windowswest.tf`, `addvms/vulnpywest.tf` | Built-in Oregon add-ons | `terraform/addons/us-west-2/` |
+| `mainawslinuxeast.tf`, `mainbastion.tf`, `mainbastionjuicebox.tf`, `mainbastionjuiceboxnat.tf`, `mainbastionjuiceboxnateip.tf`, `mainbastionjuicedc6.tf` | Review before consolidating | Keep at current URLs until references have been checked |
+| `mainkubernetes.tf`, `mainredhat.tf`, `mainubuntu20.tf`, `mainwindows.tf`, `mainwindows19.tf` | Review before moving; may be standalone teaching examples | Keep at current URLs until references have been checked |
+
+An add-on is not a standalone Terraform configuration. Both current regional launchers use a local directory named `byuieast`. Disambiguate the directories for new labs before changing that convention; don't move or merge existing Terraform state as part of this cleanup.
+
+## Shell helpers and maintenance
+
+| Files | Status | Proposed maintained folder |
+| --- | --- | --- |
+| `run.sh`, `run201.sh`, `connect.sh`, `update.sh`, `installjuiceshop.sh` | Built-in dependencies; not all are called directly by students | `scripts/helpers/` |
+| `terminate.sh`, `deleteeverything.sh` | Downloaded by launchers; deliberately invoked for cleanup | `scripts/maintenance/` |
+| `fixnat.sh`, `removenat.sh` | Manual-only; no active launcher calls | Keep separate from deployment and review cleanup scope |
+| `dc6-45274.html` | Review; no in-repo reference found | Keep at current URL until course materials are checked |
+
+## Checks before moving anything
+
+From the repository root, run:
+
+```sh
+python3 aws-terraform/check-repo.py
+python3 aws-terraform/check-repo.py --live
+python3 aws-terraform/check-repo.py --launcher-errors
+```
+
+The checks cover shell syntax, download targets, and simulated launcher failures. The failure tests use fake package, download, Terraform, and connection commands. They don't provision or delete AWS resources. The current launchers are known to continue after some failures. Treat a failed error-handling test as a blocker for moving files, not as a deployment success.
+
+Check Canvas and handout links before retiring any path. Keep existing public shell entry points or compatibility wrappers, and keep working Terraform content at old direct-download URLs. This catalog does not move files or change AWS settings.
