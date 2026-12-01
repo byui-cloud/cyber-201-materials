@@ -47,11 +47,11 @@ resource "aws_security_group" "byuisg" {
   }
 }
 
-# Create an EC2 instance running Ubuntu 22.04 LTS 
-# Virginia ami-007855ac798b5175e
+# Create an EC2 instance running Ubuntu 26.04 LTS
+# Virginia ami-02fffd5f990bcc920
 resource "aws_instance" "ubuntu_host" {
-  ami = "ami-007855ac798b5175e"
-  instance_type = "t2.micro"
+  ami = "ami-02fffd5f990bcc920"
+  instance_type = "t3.micro"
   key_name = aws_key_pair.server_key.key_name
   vpc_security_group_ids = [aws_security_group.byuisg.id]
   associate_public_ip_address = "true"

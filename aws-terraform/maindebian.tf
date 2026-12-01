@@ -48,9 +48,9 @@ resource "aws_security_group" "byuisg" {
   }
 }
 
-# Create an EC2 instance Debian 12
+# Create an EC2 instance Debian 12 LTS
 resource "aws_instance" "debian_host" {
-  ami = "ami-06db4d78cb1d3bbf9"
+  ami = "ami-0aaa080b188d1001b"
   instance_type = "t2.micro"
   key_name = aws_key_pair.server_key.key_name
   vpc_security_group_ids = [aws_security_group.byuisg.id]

@@ -48,10 +48,10 @@ resource "aws_security_group" "byuisg" {
   }
 }
 
-# Create an EC2 instance SUSE Linux Enterprise Server 15 SP5
+# Create an EC2 instance SUSE Linux Enterprise Server 16.1
 resource "aws_instance" "suse_host" {
-  ami = "ami-07dff4fe919dee33e"
-  instance_type = "t2.micro"
+  ami = "ami-0c7ef3890ba2d7ee7"
+  instance_type = "t3.micro"
   key_name = aws_key_pair.server_key.key_name
   vpc_security_group_ids = [aws_security_group.byuisg.id]
   associate_public_ip_address = "true"
