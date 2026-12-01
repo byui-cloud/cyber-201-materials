@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://byui-cloud.github.io/cyber-201-materials/aws-terraform/'
 LAUNCHERS = {
     'build.sh': ('mainubuntu.tf', '2\nx'),
-    'build201.sh': ('mainbastionjuicebox2.tf', 'x'),
+    'build201.sh': ('mainbastionjuiceboxeast.tf', 'x'),
     'buildwest.sh': ('mainbastionjuiceboxwest.tf', 'x'),
     'scripts/addons/addvm.sh': ('ubuntu.tf', '2\nx'),
     'scripts/addons/addwestvm.sh': ('ubuntuwest.tf', '2\nx'),

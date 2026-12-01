@@ -22,9 +22,9 @@ mkdir byuieast
 cd byuieast
 
 read -p "Choose the type of servers to deploy:
-1. AWS Linux Mate (RDP AND SSH)
+1. AWS Linux
 2. Ubuntu Server
-3. AWS Linux Mate and another VM with JuiceBox
+3. AWS Linux DCV and another VM with JuiceBox
 4. AWS EC2 with RDS MYSQL
 5. Provide a URL to another terraform .tf file
 Enter the number of your choice: " tf_option
@@ -37,7 +37,7 @@ case $tf_option in
         tf_file="https://byui-cloud.github.io/cyber-201-materials/aws-terraform/terraform/standalone/mainubuntu.tf"
         ;;
     3)
-        tf_file="https://byui-cloud.github.io/cyber-201-materials/aws-terraform/terraform/base/mainbastionjuicebox2.tf"
+        tf_file="https://byui-cloud.github.io/cyber-201-materials/aws-terraform/terraform/base/mainbastionjuiceboxeast.tf"
         ;;
     4)
         tf_file="https://byui-cloud.github.io/cyber-201-materials/aws-terraform/terraform/standalone/mainawslinuxwithrdsmysql.tf"

@@ -20,9 +20,9 @@ Paths below are relative to `aws-terraform/`. **Built-in** means an active launc
 | `mainubuntu.tf`, `mainawslinux.tf`, `mainawslinuxwithrdsmysql.tf` | Built-in through `build.sh` | `terraform/standalone/` |
 | `maindebian.tf` | Manual; documented standalone choice | `terraform/standalone/` |
 | [`oldvms/mainsuse.tf`](../oldvms/mainsuse.tf) | Archived; documented standalone template | `oldvms/` |
-| `mainbastionjuicebox2.tf`, `mainbastionjuiceboxwest.tf` | Built-in regional bases | `terraform/base/` |
-| `addvms/ubuntu.tf`, `addvms/windows.tf`, `addvms/dc6.tf` | Built-in Virginia add-ons | `addvms/` |
-| `addvms/ubuntuwest.tf`, `addvms/windowswest.tf`, `addvms/vulnpywest.tf` | Built-in Oregon add-ons | `addvms/` |
+| `mainbastionjuiceboxeast.tf`, `mainbastionjuiceboxwest.tf` | Built-in regional bases | `terraform/base/` |
+| `terraform/addvms/ubuntu.tf`, `terraform/addvms/windows.tf`, `terraform/addvms/dc6.tf` | Built-in Virginia add-ons | `terraform/addvms/` |
+| `terraform/addvms/ubuntuwest.tf`, `terraform/addvms/windowswest.tf`, `terraform/addvms/vulnpywest.tf` | Built-in Oregon add-ons | `terraform/addvms/` |
 | [`oldvms/mainawslinuxeast.tf`](../oldvms/mainawslinuxeast.tf), [`oldvms/mainbastion.tf`](../oldvms/mainbastion.tf), [`oldvms/mainbastionjuicebox.tf`](../oldvms/mainbastionjuicebox.tf), [`oldvms/mainbastionjuiceboxnat.tf`](../oldvms/mainbastionjuiceboxnat.tf), [`oldvms/mainbastionjuiceboxnateip.tf`](../oldvms/mainbastionjuiceboxnateip.tf), [`oldvms/mainbastionjuicedc6.tf`](../oldvms/mainbastionjuicedc6.tf) | Archived; review before consolidating | `oldvms/` |
 | [`oldvms/mainkubernetes.tf`](../oldvms/mainkubernetes.tf), [`oldvms/mainredhat.tf`](../oldvms/mainredhat.tf), [`oldvms/mainubuntu20.tf`](../oldvms/mainubuntu20.tf), [`oldvms/mainwindows.tf`](../oldvms/mainwindows.tf), [`oldvms/mainwindows19.tf`](../oldvms/mainwindows19.tf) | Archived; may be standalone teaching examples | `oldvms/` |
 
@@ -51,4 +51,4 @@ python3 aws-terraform/checks/check-repo.py --launcher-errors
 
 The checks cover shell syntax, download targets, and simulated launcher failures. The failure tests use fake package, download, Terraform, and connection commands. They don't provision or delete AWS resources. The current launchers are known to continue after some failures. Treat a failed error-handling test as a blocker for moving files, not as a deployment success.
 
-The three top-level build download URLs are unchanged. Standalone templates, add-on scripts, and the HTML asset formerly at the top level have new URLs. Update handouts and Canvas links that pointed to those files or to old top-level helper and cleanup URLs. Existing `addvms/` and `oldvms/` URLs are unchanged.
+The three top-level build download URLs are unchanged. Standalone templates, add-on scripts, and the HTML asset formerly at the top level have new URLs. Update handouts and Canvas links that pointed to those files or to old top-level helper and cleanup URLs. Existing `terraform/addvms/` and `oldvms/` URLs are unchanged.

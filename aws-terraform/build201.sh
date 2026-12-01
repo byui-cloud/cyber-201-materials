@@ -21,7 +21,7 @@ curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/scripts/a
 mkdir byuieast
 cd byuieast
 
-curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/terraform/base/mainbastionjuicebox2.tf
+curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/terraform/base/mainbastionjuiceboxeast.tf
 terraform init
 terraform apply -auto-approve
 

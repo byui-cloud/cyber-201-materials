@@ -12,13 +12,13 @@ Enter the number of your choice: " tf_option
 
 case $tf_option in
     1)
-        tf_file="https://byui-cloud.github.io/cyber-201-materials/aws-terraform/addvms/vulnpywest.tf"
+        tf_file="https://byui-cloud.github.io/cyber-201-materials/aws-terraform/terraform/addvms/vulnpywest.tf"
         ;;
     2)
-        tf_file="https://byui-cloud.github.io/cyber-201-materials/aws-terraform/addvms/ubuntuwest.tf"
+        tf_file="https://byui-cloud.github.io/cyber-201-materials/aws-terraform/terraform/addvms/ubuntuwest.tf"
         ;;
     3)
-        tf_file="https://byui-cloud.github.io/cyber-201-materials/aws-terraform/addvms/windowswest.tf"
+        tf_file="https://byui-cloud.github.io/cyber-201-materials/aws-terraform/terraform/addvms/windowswest.tf"
         ;;
     4)
         echo "Look at some .tf files listed here: https://github.com/byui-cloud/cyber-201-materials/tree/main/aws-terraform"

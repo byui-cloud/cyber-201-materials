@@ -21,14 +21,14 @@ These are x86_64 images. AMI IDs are regional, so use the template for your lab'
 | Terraform file | AWS region | OS image | AMI ID | Instance type |
 | --- | --- | --- | --- | --- |
 | [`mainubuntu.tf`](../terraform/standalone/mainubuntu.tf) | `us-east-1` (N. Virginia) | Ubuntu Server 26.04 LTS | `ami-02fffd5f990bcc920` | `t3.micro` |
-| [`addvms/ubuntu.tf`](../addvms/ubuntu.tf) | `us-east-1` (N. Virginia) | Ubuntu Server 26.04 LTS | `ami-02fffd5f990bcc920` | `t3.micro` |
-| [`addvms/ubuntuwest.tf`](../addvms/ubuntuwest.tf) | `us-west-2` (Oregon) | Ubuntu Server 26.04 LTS | `ami-01efcd02dec460269` | `t3.micro` |
+| [`terraform/addvms/ubuntu.tf`](../terraform/addvms/ubuntu.tf) | `us-east-1` (N. Virginia) | Ubuntu Server 26.04 LTS | `ami-02fffd5f990bcc920` | `t3.micro` |
+| [`terraform/addvms/ubuntuwest.tf`](../terraform/addvms/ubuntuwest.tf) | `us-west-2` (Oregon) | Ubuntu Server 26.04 LTS | `ami-01efcd02dec460269` | `t3.micro` |
 | [`maindebian.tf`](../terraform/standalone/maindebian.tf) | `us-east-1` (N. Virginia) | Debian 12 (Bookworm, in LTS) | `ami-0aaa080b188d1001b` | `t2.micro` |
 | [`oldvms/mainsuse.tf`](../oldvms/mainsuse.tf) | `us-east-1` (N. Virginia) | SUSE Linux Enterprise Server 16.1 (on demand) | `ami-0c7ef3890ba2d7ee7` | `t3.micro` |
 
 ### Preview a plan before deploying
 
-Use a fresh directory with just the selected standalone `.tf` file to check a new lab configuration. Files under `addvms/` are add-ons, not standalone templates; they need the matching regional base configuration. Use the intended AWS lab account and region.
+Use a fresh directory with just the selected standalone `.tf` file to check a new lab configuration. Files under `terraform/addvms/` are add-ons, not standalone templates; they need the matching regional base configuration. Use the intended AWS lab account and region.
 
 ```sh
 terraform init
