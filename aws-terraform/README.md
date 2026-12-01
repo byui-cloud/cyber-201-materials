@@ -1,3 +1,28 @@
 # Cyber 201 student materials
 These files you can run in AWS with terraform to set up a bastion host VM.
 They also will allow you to create a VPC so that you can have an internal network that will allow you to RDP into the bastion host and then view the juicebox website and do security activities on it.
+
+## Current AMIs for the standard OS templates
+
+These are x86_64 images. AMI IDs are regional, so use the template for your lab's AWS region. The Ubuntu templates and the SUSE template use `t3.micro`; the Debian template keeps `t2.micro`.
+
+| Terraform file | AWS region | OS image | AMI ID | Instance type |
+| --- | --- | --- | --- | --- |
+| `mainubuntu.tf` | `us-east-1` (N. Virginia) | Ubuntu Server 26.04 LTS | `ami-02fffd5f990bcc920` | `t3.micro` |
+| `addvms/ubuntu.tf` | `us-east-1` (N. Virginia) | Ubuntu Server 26.04 LTS | `ami-02fffd5f990bcc920` | `t3.micro` |
+| `addvms/ubuntuwest.tf` | `us-west-2` (Oregon) | Ubuntu Server 26.04 LTS | `ami-01efcd02dec460269` | `t3.micro` |
+| `maindebian.tf` | `us-east-1` (N. Virginia) | Debian 12 (Bookworm, in LTS) | `ami-0aaa080b188d1001b` | `t2.micro` |
+| `mainsuse.tf` | `us-east-1` (N. Virginia) | SUSE Linux Enterprise Server 16.1 (on demand) | `ami-0c7ef3890ba2d7ee7` | `t3.micro` |
+
+### Preview a plan before deploying
+
+Use a fresh directory with just the selected standalone `.tf` file to check a new lab configuration. Files under `addvms/` are add-ons, not standalone templates; they need the matching regional base configuration. Use the intended AWS lab account and region.
+
+```sh
+terraform init
+terraform plan
+```
+
+The `build*.sh` and add-on launchers run `terraform apply -auto-approve`, so don't use them just to preview changes. Review the plan before applying, especially in an existing lab: changing an AMI can replace an instance. If you downloaded a template before these updates, download a fresh copy before testing.
+
+**Verification:** The updated copies passed Terraform syntax and initialization checks. A local provider startup restriction prevented full plans from completing. EC2 boot and access in AWS Academy have not been verified.
