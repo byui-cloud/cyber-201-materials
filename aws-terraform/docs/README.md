@@ -6,10 +6,14 @@ See the [file catalog](FILE-CATALOG.md) for the role of each template and script
 
 ## Deploy from the AWS lab shell
 
-From a fresh working directory in your assigned AWS lab, run:
+From a fresh working directory in your assigned AWS lab, run one of the following:
 
 ```bash
 curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/build.sh && chmod a+x build.sh && ./build.sh
+```
+
+```bash
+curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/build201.sh && chmod a+x build201.sh && ./build201.sh
 ```
 
 For the standalone Ubuntu Server lab, choose **2. Ubuntu Server** when prompted. The launcher runs `terraform apply -auto-approve` and creates AWS resources. If you only want to preview changes, use the plan-only steps below instead.

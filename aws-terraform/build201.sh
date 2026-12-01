@@ -1,5 +1,5 @@
 #!/bin/bash
-# Installs terraform, creates a folder, and deploys an EC2 AWS Linux  DCVserver, juice shop on an internal ip, and deploys it
+# Installs terraform, creates a folder, and deploys an EC2 AWS Linux DCV server, juice shop on an internal ip, and deploys it
 # Give execute permissions to this file and run it:
 #  curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/build201.sh && chmod a+x build201.sh && ./build201.sh
 # git clone https://github.com/tfutils/tfenv.git ~/.tfenv

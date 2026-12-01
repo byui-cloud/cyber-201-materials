@@ -1,5 +1,5 @@
 #!/bin/bash
-# Installs terraform, creates a folder, and deploys an EC2 AWS Linux  DCVserver
+# Installs terraform, creates a folder, and deploys an EC2 AWS Linux DCV server
 # Give execute permissions to this file and run it:
 #  curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/build.sh && chmod a+x build.sh && ./build.sh
 # git clone https://github.com/tfutils/tfenv.git ~/.tfenv
