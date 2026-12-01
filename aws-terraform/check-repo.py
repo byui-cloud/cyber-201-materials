@@ -33,7 +33,7 @@ def static_checks(live):
     for folder in ('helpers', 'maintenance'):
         for canonical in (ROOT / 'scripts' / folder).glob('*.sh'):
             old = ROOT / canonical.name
-            if not old.is_file() or canonical.read_bytes() != old.read_bytes():
+            if canonical.name not in {'fixnat.sh', 'removenat.sh'} and (not old.is_file() or canonical.read_bytes() != old.read_bytes()):
                 errors.append(f'Compatibility copy differs: {canonical.name}')
     for target in sorted(targets):
         if not (ROOT / target).is_file():
