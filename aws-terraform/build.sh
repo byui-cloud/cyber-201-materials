@@ -13,7 +13,7 @@ sudo yum -y install terraform
 
 # Next get the terminate.sh file to delete everything when done
 # Give execute permissions to this file: chmod a+x terminate.sh
-curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/terminate.sh && chmod a+x terminate.sh
+curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/scripts/maintenance/terminate.sh && chmod a+x terminate.sh
 
 #Script to add more vms later
 curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/addvm.sh && chmod a+x addvm.sh
@@ -60,11 +60,11 @@ terraform apply -auto-approve
 cd ..
 
 # Download the script to connect via ssh and give execute permissions to this file: chmod a+x run.sh
-curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/run.sh && chmod a+x run.sh
+curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/scripts/helpers/run.sh && chmod a+x run.sh
 
 # Download the file to remove the nat (It costs a lot per day for a NAT)
 # The NAT allows you to download items from the internet on the internal juice shop
-# curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/removenat.sh && chmod a+x removenat.sh
+# curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/scripts/maintenance/removenat.sh && chmod a+x removenat.sh
 
 echo "Run ./terminate.sh when you are done to delete everything and save your budget." 
 echo "If you have trouble connecting, wait a minute and try ./run.sh again."

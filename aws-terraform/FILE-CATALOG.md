@@ -30,11 +30,13 @@ An add-on is not a standalone Terraform configuration. Both current regional lau
 
 ## Shell helpers and maintenance
 
+The maintained copies are in the folders below. The original top-level script URLs remain available for older course links. Keep the basename unchanged when downloading with `curl -O`.
+
 | Files | Status | Proposed maintained folder |
 | --- | --- | --- |
-| `run.sh`, `run201.sh`, `connect.sh`, `update.sh`, `installjuiceshop.sh` | Built-in dependencies; not all are called directly by students | `scripts/helpers/` |
-| `terminate.sh`, `deleteeverything.sh` | Downloaded by launchers; deliberately invoked for cleanup | `scripts/maintenance/` |
-| `fixnat.sh`, `removenat.sh` | Manual-only; no active launcher calls | Keep separate from deployment and review cleanup scope |
+| `run.sh`, `run201.sh`, `connect.sh`, `update.sh`, `installjuiceshop.sh` | Built-in dependencies; not all are called directly by students | [`scripts/helpers/`](scripts/helpers/) |
+| `terminate.sh`, `deleteeverything.sh` | Downloaded by launchers; deliberately invoked for cleanup | [`scripts/maintenance/`](scripts/maintenance/) |
+| `fixnat.sh`, `removenat.sh` | Manual-only; no active launcher calls | [`scripts/maintenance/`](scripts/maintenance/); review cleanup scope |
 | `dc6-45274.html` | Review; no in-repo reference found | Keep at current URL until course materials are checked |
 
 ## Checks before moving anything

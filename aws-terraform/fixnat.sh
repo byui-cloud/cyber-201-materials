@@ -1,6 +1,6 @@
 #!/bin/bash
 # Adds IPtables rules needed for a NAT to have internet
-# curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/fixnat.sh && chmod a+x fixnat.sh && ./fixnat.sh
+# curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/scripts/maintenance/fixnat.sh && chmod a+x fixnat.sh && ./fixnat.sh
 sudo /bin/su -c "echo 'net.ipv4.ip_forward = 1' >> /etc/sysctl.conf"
 sudo sysctl -p /etc/sysctl.conf
 sudo /bin/su -c "echo 'net.ipv4.ip_forward = 1' >> /etc/sysctl.d/custom-ip-forwarding.conf"
