@@ -9,14 +9,14 @@ import subprocess
 import tempfile
 from urllib.request import urlopen
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://byui-cloud.github.io/cyber-201-materials/aws-terraform/'
 LAUNCHERS = {
     'build.sh': ('mainubuntu.tf', '2\nx'),
     'build201.sh': ('mainbastionjuicebox2.tf', 'x'),
     'buildwest.sh': ('mainbastionjuiceboxwest.tf', 'x'),
-    'addvm.sh': ('ubuntu.tf', '2\nx'),
-    'addwestvm.sh': ('ubuntuwest.tf', '2\nx'),
+    'scripts/addons/addvm.sh': ('ubuntu.tf', '2\nx'),
+    'scripts/addons/addwestvm.sh': ('ubuntuwest.tf', '2\nx'),
 }
 
 
@@ -30,11 +30,11 @@ def static_checks(live):
         for line in script.read_text().splitlines():
             if not line.lstrip().startswith('#'):
                 targets.update(re.findall(re.escape(BASE) + r'([a-zA-Z0-9_./-]+\.(?:sh|tf))\b', line))
-    for folder in ('helpers', 'maintenance'):
-        for canonical in (ROOT / 'scripts' / folder).glob('*.sh'):
-            old = ROOT / canonical.name
-            if canonical.name not in {'fixnat.sh', 'removenat.sh'} and (not old.is_file() or canonical.read_bytes() != old.read_bytes()):
-                errors.append(f'Compatibility copy differs: {canonical.name}')
+    expected_top = {'build.sh', 'build201.sh', 'buildwest.sh'}
+    actual_top = {path.name for path in ROOT.iterdir() if path.is_file()}
+    if actual_top != expected_top:
+        errors.append(f'Unexpected top-level file layout: {sorted(actual_top)}')
+    targets.update(('scripts/maintenance/fixnat.sh', 'scripts/maintenance/removenat.sh'))
     for target in sorted(targets):
         if not (ROOT / target).is_file():
             errors.append(f'Missing repository target: {target}')
@@ -59,7 +59,7 @@ def simulated_failure(script, target, data, phase):
         work = Path(temp)
         bin_dir = work / 'bin'
         bin_dir.mkdir()
-        if script.startswith('add'):
+        if Path(script).name.startswith('add'):
             (work / 'byuieast').mkdir()
         stub = bin_dir / 'stub'
         stub.write_text(r'''#!/bin/bash
