@@ -30,7 +30,7 @@ An add-on is not a standalone Terraform configuration. Both current regional lau
 
 ## Shell helpers and maintenance
 
-The maintained copies are in the folders below. The original top-level script URLs remain available for older course links. Keep the basename unchanged when downloading with `curl -O`.
+The maintained copies are in the folders below. The top-level copies of fixnat.sh and removenat.sh were removed; use the maintenance folder for those scripts. The other top-level copies are retained for older launchers and direct cleanup links. Keep the basename unchanged when downloading with `curl -O`.
 
 | Files | Status | Proposed maintained folder |
 | --- | --- | --- |
