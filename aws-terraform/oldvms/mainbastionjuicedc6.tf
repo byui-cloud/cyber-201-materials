@@ -133,15 +133,7 @@ resource "aws_security_group" "bastion" {
     # cidr_blocks = ["157.201.0.0/16"]
     cidr_blocks = ["0.0.0.0/0"]
   }
-  ingress {
-    description = "RDP"
-    from_port = 3389
-    to_port = 3389
-    protocol = "tcp"
-    # cidr_blocks = ["157.201.0.0/16"]
-    cidr_blocks = ["0.0.0.0/0"]
 
-  }
   egress {
     from_port = 0
     to_port = 0
@@ -204,7 +196,7 @@ resource "aws_security_group" "nat_security_group" {
 # Create an EC2 instance running Ubuntu 22.04 LTS 
 # Virginia East ami-007855ac798b5175e
 # Oregon West ami-03f65b8614a860c29
-# Amazon Linux 2 with MATE ami-005b11f8b84489615
+ 
 # Windows Server 2022 Core Base ami-0fdeb49f47e90dd09
 resource "aws_instance" "bastion_host" {
   ami = "ami-005b11f8b84489615"

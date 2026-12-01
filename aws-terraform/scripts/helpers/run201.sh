@@ -60,7 +60,7 @@ curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/scripts/h
 echo "Connecting to the instance with IP (take note for RDP): $selected_ip..."
 echo "Remember to turn everything off when you are done:"
 echo "1 - Logout of the VM server: 'logout' and stop your instances in EC2 to save budget"
-echo "For the Amazon Linux Mate with RDP, you have to enable RDP by setting the password once connected and rebuild the keys:"
+echo "For the Amazon Linux DCV, you have to enable it by setting the password once connected and rebuild the keys:"
 echo “type ./update.sh once you are connected to do that”
 read -p "Pausing for 45 seconds for the server to initialize. If it fails, try ./run201.sh again after a minute." -t 45
 

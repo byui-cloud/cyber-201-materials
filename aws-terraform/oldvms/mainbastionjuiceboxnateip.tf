@@ -155,14 +155,7 @@ resource "aws_security_group" "bastion" {
     # Allow only the BYUI network to SSH in
     # cidr_blocks = ["157.201.0.0/16"]
   }
-  ingress {
-    description = "RDP"
-    from_port = 3389
-    to_port = 3389
-    protocol = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
 
-  }
   egress {
     from_port = 0
     to_port = 0
@@ -198,7 +191,7 @@ resource "aws_security_group" "internal" {
 }
 
 # Create an EC2 instance
-# Amazon Linux 2 with MATE ami-005b11f8b84489615
+ 
 resource "aws_instance" "bastion_host" {
   ami = "ami-005b11f8b84489615"
   instance_type = "t3.small"

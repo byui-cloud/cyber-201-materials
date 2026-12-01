@@ -135,8 +135,7 @@ resource "aws_security_group" "rds_sg" {
   }
 }
 
-# Create an EC2 instance Amazon Linux 2 with MATE ami-005b11f8b84489615
-# Virginia ami-007855ac798b5175e
+ # Virginia ami-007855ac798b5175e
 # AWS Linux 2023 ami-000d209a4fc9822c4
 resource "aws_instance" "awslinx_hostrdp" {
   ami = "ami-000d209a4fc9822c4"

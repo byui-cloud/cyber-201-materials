@@ -123,7 +123,7 @@ resource "aws_key_pair" "server_key" {
 
 resource "aws_security_group" "bastion" {
   name = "Bastion"
-  description = "Allow SSH and RDP"
+  description = "Allow SSH and DCV"
   vpc_id = "${aws_vpc.team_vpc.id}"
 # Ingress rule to allow SSH
   ingress {
@@ -135,13 +135,14 @@ resource "aws_security_group" "bastion" {
     # cidr_blocks = ["157.201.0.0/16"]
     cidr_blocks = ["0.0.0.0/0"]
   }
-  ingress {
-    description = "RDP"
-    from_port = 3389
-    to_port = 3389
+    ingress {
+    description = "DCV"
+    from_port = 8443
+    to_port = 8443
     protocol = "tcp"
     # cidr_blocks = ["157.201.0.0/16"]
     cidr_blocks = ["0.0.0.0/0"]
+
   }
   egress {
     from_port = 0
@@ -168,14 +169,15 @@ resource "aws_security_group" "internal" {
     # cidr_blocks = ["157.201.0.0/16"]
     cidr_blocks = ["0.0.0.0/0"]
   }
-  ingress {
-    description = "RDP"
-    from_port = 3389
-    to_port = 3389
+    ingress {
+    description = "DCV"
+    from_port = 8443
+    to_port = 8443
     protocol = "tcp"
     # cidr_blocks = ["157.201.0.0/16"]
     cidr_blocks = ["0.0.0.0/0"]
-  }  
+
+  }
   ingress {
     description = "All allowed"
     from_port = 0
@@ -199,11 +201,12 @@ resource "aws_security_group" "nat_security_group" {
   name        = "nat_security_group"
   description = "Security group for the NAT instance"
   vpc_id = "${aws_vpc.team_vpc.id}"
-  # Allow inbound traffic from the private subnets
+  # Forward traffic from instances in this VPC through the NAT instance.
   ingress {
+    description = "Forwarded VPC traffic"
     from_port   = 0
-    to_port     = 65535
-    protocol    = "tcp"
+    to_port     = 0
+    protocol    = "-1"
     cidr_blocks = ["10.13.0.0/16"]
   }
 
@@ -217,17 +220,14 @@ resource "aws_security_group" "nat_security_group" {
     Name = "nat_security"
   }
 }
-
-
-# Create an EC2 instance running Ubuntu 22.04 LTS 
-# Virginia East ami-007855ac798b5175e
-# Oregon West Amazon Linux 2023 ami-01e82af4e524a0aa3
-# Oregon West Amazon Linux 2 Mate ami-0fe551f63319344fa
-# Amazon Linux 2 with MATE ami-005b11f8b84489615
-# Windows Server 2022 Core Base ami-0fdeb49f47e90dd09
+# Use AWS's regional public parameter so new instances always use the latest
+# x86_64 Amazon Linux 2023 AMI in the configured region.
+data "aws_ssm_parameter" "amazon_linux_2023" {
+  name = "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"
+}
 resource "aws_instance" "bastion_host" {
-  ami = "ami-0fe551f63319344fa"
-  instance_type = "t3.small"
+  ami = data.aws_ssm_parameter.amazon_linux_2023.value
+  instance_type = "t3.medium"
   subnet_id = "${aws_subnet.public_subnet.id}"
   key_name = aws_key_pair.server_key.key_name
   vpc_security_group_ids = [aws_security_group.bastion.id]
@@ -235,19 +235,73 @@ resource "aws_instance" "bastion_host" {
   tags = {
     Name = "bastion_host"
   }
-  user_data = <<EOF
-#!/bin/bash 
-sudo amazon-linux-extras install firefox
-EOF
+ user_data = <<USER_DATA
+#!/bin/bash
+set -euxo pipefail
+
+/bin/su -c "echo '10.13.37.202 wordy' >> /etc/hosts"
+/bin/su -c "echo '10.13.37.201 owasp' >> /etc/hosts"
+dnf update -y
+dnf groupinstall "Desktop" -y
+systemctl set-default graphical.target
+
+rpm --import https://d1uj6qtbmh3dt5.cloudfront.net/NICE-GPG-KEY
+wget https://d1uj6qtbmh3dt5.cloudfront.net/nice-dcv-amzn2023-x86_64.tgz
+tar -xzf nice-dcv-amzn2023-x86_64.tgz
+cd nice-dcv-2026.0-25174-amzn2023-x86_64
+dnf install -y nice-dcv-server-2026.0.25174-1.amzn2023.x86_64.rpm
+dnf install -y nice-dcv-web-viewer-2026.0.25174-1.amzn2023.x86_64.rpm
+systemctl enable --now dcvserver
+
+dcv create-session --type=console --owner ec2-user console
+sed -i 's/^#WaylandEnable=false/WaylandEnable=false/' /etc/gdm/custom.conf
+
+dnf install -y xorg-x11-drv-dummy
+if [ -f /etc/X11/xorg.conf ]; then
+  cp -a /etc/X11/xorg.conf /etc/X11/xorg.conf.bak
+fi
+
+tee /etc/X11/xorg.conf >/dev/null <<'XORG_CONF'
+Section "Device"
+    Identifier "DummyDevice"
+    Driver "dummy"
+    Option "UseEDID" "false"
+    VideoRam 512000
+EndSection
+
+Section "Monitor"
+    Identifier "DummyMonitor"
+    HorizSync 5.0 - 1000.0
+    VertRefresh 5.0 - 200.0
+    Option "ReducedBlanking"
+EndSection
+
+Section "Screen"
+    Identifier "DummyScreen"
+    Device "DummyDevice"
+    Monitor "DummyMonitor"
+    DefaultDepth 24
+    SubSection "Display"
+        Viewport 0 0
+        Depth 24
+        Virtual 4096 2160
+    EndSubSection
+EndSection
+XORG_CONF
+
+systemctl restart gdm
+USER_DATA
+  availability_zone = "us-west-2a"
 }
 
-# Create an AWS Linux nat instance
+
+# Create an Amazon Linux 2023 NAT instance
 resource "aws_instance" "owasp-nat" {
-  ami = "ami-01e82af4e524a0aa3"
+  ami = data.aws_ssm_parameter.amazon_linux_2023.value
   instance_type = "t2.micro"
   subnet_id = "${aws_subnet.public_subnet.id}"
   key_name = aws_key_pair.server_key.key_name
-  vpc_security_group_ids = [aws_security_group.internal.id]
+  vpc_security_group_ids = [aws_security_group.nat_security_group.id]
   # Disable source/destination checks for the NAT instance
   source_dest_check = false
   tags = {
@@ -255,22 +309,49 @@ resource "aws_instance" "owasp-nat" {
   }
   user_data = <<EOF
 #!/bin/bash
-sudo yum install -y iptables-services
-sudo systemctl enable iptables.service
-sudo systemctl start iptables.service
-echo "net.ipv4.ip_forward = 1" | sudo tee -a /etc/sysctl.conf
-sudo sysctl -p
-sudo iptables -t nat -A POSTROUTING -o enX0 -s 0.0.0.0/0 -j MASQUERADE
-sudo /sbin/iptables -F FORWARD
-sudo service iptables save
+set -euxo pipefail
+
+dnf install -y iptables-nft
+cat >/etc/sysctl.d/99-nat-instance.conf <<'SYSCTL'
+net.ipv4.ip_forward = 1
+SYSCTL
+sysctl --system
+
+cat >/usr/local/sbin/configure-nat.sh <<'NAT'
+#!/bin/bash
+set -euo pipefail
+NIC="$(ip -o -4 route show default | awk 'NR == 1 {print $5}')"
+iptables -F FORWARD
+iptables -t nat -F POSTROUTING
+iptables -P FORWARD ACCEPT
+iptables -t nat -A POSTROUTING -o "$NIC" -j MASQUERADE
+NAT
+chmod 0755 /usr/local/sbin/configure-nat.sh
+
+cat >/etc/systemd/system/configure-nat.service <<'UNIT'
+[Unit]
+Description=Configure IPv4 forwarding and NAT rules
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/configure-nat.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+systemctl daemon-reload
+systemctl enable --now configure-nat.service
 EOF
   availability_zone = "us-west-2a"
 }
 
-# Create an AWS Linux VM with OWASP Juiceshop app in a docker 
+# Create an Amazon Linux 2023 VM with OWASP Juice Shop in Docker 
 # Available on http://10.13.37.201 from the bastion host
 resource "aws_instance" "owasp-juice" {
-  ami = "ami-01e82af4e524a0aa3"
+  ami = data.aws_ssm_parameter.amazon_linux_2023.value
   instance_type = "t2.micro"
   network_interface {
      network_interface_id = "${aws_network_interface.internalnic.id}"
@@ -282,7 +363,7 @@ resource "aws_instance" "owasp-juice" {
   }
   user_data = <<EOF
 #!/bin/bash
-sudo yum install -y docker
+sudo dnf install -y docker
 sudo docker pull bkimminich/juice-shop:v12.8.1
 sudo systemctl enable docker
 sudo service docker start
