@@ -18,12 +18,13 @@ Paths below are relative to `aws-terraform/`. **Built-in** means an active launc
 | Files | Status | Proposed maintained folder |
 | --- | --- | --- |
 | `mainubuntu.tf`, `mainawslinux.tf`, `mainawslinuxwithrdsmysql.tf` | Built-in through `build.sh` | `terraform/standalone/` |
-| `maindebian.tf`, `mainsuse.tf` | Manual; documented standalone choices | `terraform/standalone/` |
+| `maindebian.tf` | Manual; documented standalone choice | `terraform/standalone/` |
+| [`oldvms/mainsuse.tf`](oldvms/mainsuse.tf) | Archived; documented standalone template | `oldvms/` |
 | `mainbastionjuicebox2.tf`, `mainbastionjuiceboxwest.tf` | Built-in regional bases | `terraform/base/` |
 | `addvms/ubuntu.tf`, `addvms/windows.tf`, `addvms/dc6.tf` | Built-in Virginia add-ons | `terraform/addons/us-east-1/` |
 | `addvms/ubuntuwest.tf`, `addvms/windowswest.tf`, `addvms/vulnpywest.tf` | Built-in Oregon add-ons | `terraform/addons/us-west-2/` |
-| `mainawslinuxeast.tf`, `mainbastion.tf`, `mainbastionjuicebox.tf`, `mainbastionjuiceboxnat.tf`, `mainbastionjuiceboxnateip.tf`, `mainbastionjuicedc6.tf` | Review before consolidating | Keep at current URLs until references have been checked |
-| `mainkubernetes.tf`, `mainredhat.tf`, `mainubuntu20.tf`, `mainwindows.tf`, `mainwindows19.tf` | Review before moving; may be standalone teaching examples | Keep at current URLs until references have been checked |
+| [`oldvms/mainawslinuxeast.tf`](oldvms/mainawslinuxeast.tf), [`oldvms/mainbastion.tf`](oldvms/mainbastion.tf), [`oldvms/mainbastionjuicebox.tf`](oldvms/mainbastionjuicebox.tf), [`oldvms/mainbastionjuiceboxnat.tf`](oldvms/mainbastionjuiceboxnat.tf), [`oldvms/mainbastionjuiceboxnateip.tf`](oldvms/mainbastionjuiceboxnateip.tf), [`oldvms/mainbastionjuicedc6.tf`](oldvms/mainbastionjuicedc6.tf) | Archived; review before consolidating | `oldvms/` |
+| [`oldvms/mainkubernetes.tf`](oldvms/mainkubernetes.tf), [`oldvms/mainredhat.tf`](oldvms/mainredhat.tf), [`oldvms/mainubuntu20.tf`](oldvms/mainubuntu20.tf), [`oldvms/mainwindows.tf`](oldvms/mainwindows.tf), [`oldvms/mainwindows19.tf`](oldvms/mainwindows19.tf) | Archived; may be standalone teaching examples | `oldvms/` |
 
 An add-on is not a standalone Terraform configuration. Both current regional launchers use a local directory named `byuieast`. Disambiguate the directories for new labs before changing that convention; don't move or merge existing Terraform state as part of this cleanup.
 
