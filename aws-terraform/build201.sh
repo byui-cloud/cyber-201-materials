@@ -16,18 +16,18 @@ sudo yum -y install terraform
 curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/scripts/maintenance/terminate.sh && chmod a+x terminate.sh
 
 #Script to add more vms later
-curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/addvm.sh && chmod a+x addvm.sh
+curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/scripts/addons/addvm.sh && chmod a+x addvm.sh
 
 mkdir byuieast
 cd byuieast
 
-curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/mainbastionjuicebox2.tf
+curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/terraform/base/mainbastionjuicebox2.tf
 terraform init
 terraform apply -auto-approve
 
 cd ..
 
-# Download the script to connect via ssh and give execute permissions to this file: chmod a+x run.sh
+# Download the script to connect via ssh and give execute permissions to this file: chmod a+x run201.sh
 curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/scripts/helpers/run201.sh && chmod a+x run201.sh
 
 # Download the deleteeverything script if needed
@@ -38,8 +38,8 @@ curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/scripts/m
 # curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/scripts/maintenance/removenat.sh && chmod a+x removenat.sh
 
 echo "Run ./terminate.sh to delete everything." 
-echo "If you have trouble connecting, wait a minute and try ./run.sh again."
+echo "If you have trouble connecting, wait a minute and try ./run201.sh again."
 read -n 1 -s -r -p $'\nPress any key to connect to the instance/VM (./run201.sh) or CTRL + C to stop...'
 
-# Next run the run.sh file to connect to the servers
+# Next run the run201.sh file to connect to the servers
 ./run201.sh
