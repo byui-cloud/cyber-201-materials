@@ -2,6 +2,16 @@
 These files you can run in AWS with terraform to set up a bastion host VM.
 They also will allow you to create a VPC so that you can have an internal network that will allow you to RDP into the bastion host and then view the juicebox website and do security activities on it.
 
+## Deploy from the AWS lab shell
+
+From a fresh working directory in your assigned AWS lab, run:
+
+```bash
+curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/build.sh && chmod a+x build.sh && ./build.sh
+```
+
+For the standalone Ubuntu Server lab, choose **2. Ubuntu Server** when prompted. The launcher runs `terraform apply -auto-approve` and creates AWS resources. If you only want to preview changes, use the plan-only steps below instead.
+
 ## Current AMIs for the standard OS templates
 
 These are x86_64 images. AMI IDs are regional, so use the template for your lab's AWS region. The Ubuntu templates and the SUSE template use `t3.micro`; the Debian template keeps `t2.micro`.
