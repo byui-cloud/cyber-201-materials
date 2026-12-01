@@ -24,7 +24,7 @@ These are x86_64 images. AMI IDs are regional, so use the template for your lab'
 | `addvms/ubuntu.tf` | `us-east-1` (N. Virginia) | Ubuntu Server 26.04 LTS | `ami-02fffd5f990bcc920` | `t3.micro` |
 | `addvms/ubuntuwest.tf` | `us-west-2` (Oregon) | Ubuntu Server 26.04 LTS | `ami-01efcd02dec460269` | `t3.micro` |
 | `maindebian.tf` | `us-east-1` (N. Virginia) | Debian 12 (Bookworm, in LTS) | `ami-0aaa080b188d1001b` | `t2.micro` |
-| `mainsuse.tf` | `us-east-1` (N. Virginia) | SUSE Linux Enterprise Server 16.1 (on demand) | `ami-0c7ef3890ba2d7ee7` | `t3.micro` |
+| [`oldvms/mainsuse.tf`](oldvms/mainsuse.tf) | `us-east-1` (N. Virginia) | SUSE Linux Enterprise Server 16.1 (on demand) | `ami-0c7ef3890ba2d7ee7` | `t3.micro` |
 
 ### Preview a plan before deploying
 
