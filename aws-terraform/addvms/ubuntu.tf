@@ -1,9 +1,9 @@
-# Ubuntu 22 AMI for add on to OWASP setup
+# Ubuntu 26.04 AMI for add on to OWASP setup
 
-# Create an EC2 instance running Ubuntu 22.04 LTS 
+# Create an EC2 instance running Ubuntu 26.04 LTS
 resource "aws_instance" "ubuntu_host" {
-  ami = "ami-007855ac798b5175e"
-  instance_type = "t2.micro"
+  ami = "ami-02fffd5f990bcc920"
+  instance_type = "t3.micro"
   key_name = aws_key_pair.server_key.key_name
   network_interface {
      network_interface_id = "${aws_network_interface.internalnicthree.id}"
