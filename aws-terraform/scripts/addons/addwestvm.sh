@@ -4,9 +4,9 @@
 cd byuieast
 
 read -p "Choose the type of servers to deploy:
-1. DC6
+1. VulnPy West
 2. Ubuntu Server West
-3. Windows Server
+3. Windows Server West
 4. Provide a URL to another terraform .tf file
 Enter the number of your choice: " tf_option
 
@@ -21,7 +21,7 @@ case $tf_option in
         tf_file="https://byui-cloud.github.io/cyber-201-materials/aws-terraform/terraform/addvms/windowswest.tf"
         ;;
     4)
-        echo "Look at some .tf files listed here: https://github.com/byui-cloud/cyber-201-materials/tree/main/aws-terraform"
+        echo "Look at some .tf files listed here: https://github.com/byui-cloud/cyber-201-materials/tree/main/aws-terraform/terrafrom/"
         echo "ex: https://byui-cloud.github.io/cyber-201-materials/aws-terraform/terraform/standalone/maindebian.tf (user: admin)"
         read -p "Enter the URL to a .tf file: " tf_file
         ;;
