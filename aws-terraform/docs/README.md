@@ -6,7 +6,7 @@ See the [file catalog](FILE-CATALOG.md) for the role of each template and script
 
 ## Deploy from the AWS lab shell
 
-From a fresh working directory in your assigned AWS lab, run one of the following:
+From a fresh working directory in your assigned AWS lab, run one of the following in Cloudshell in the North Virigina region:
 
 ```bash
 curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/build.sh && chmod a+x build.sh && ./build.sh
@@ -15,6 +15,12 @@ curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/build.sh 
 ```bash
 curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/build201.sh && chmod a+x build201.sh && ./build201.sh
 ```
+
+The build.sh let's you choose a few options of servers to deploy. The build201.sh deploys three servers: 
+1- An AWS Linux bastion host with a public IP to ssh into first and installs DCV and X11 so you can use the GUI and web browser.
+2- An AWS Linux with an internal IP only. It is vulnerable and has OWASP Juicebox on it running in a docker container.
+3- An AWS Linux NAT server so that the internal VM with juicebox can install things from the internet. 
+After either script, you can also run addvm.sh to add some additional VMS. 
 
 For the standalone Ubuntu Server lab, choose **2. Ubuntu Server** when prompted. The launcher runs `terraform apply -auto-approve` and creates AWS resources. If you only want to preview changes, use the plan-only steps below instead.
 
