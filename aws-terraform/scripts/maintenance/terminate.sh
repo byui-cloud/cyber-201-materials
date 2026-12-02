@@ -4,6 +4,7 @@
 directory="byuieast"
 
 rm build.sh
+rm buildwest.sh
 rm run.sh
 
 # Check if the directory exists
@@ -19,6 +20,7 @@ fi
 # Remove these leftover files
 rm terminate.sh
 rm addvm.sh
+rm addwestvm.sh
 
 # Remove if the 201 options was run
 rm build201.sh

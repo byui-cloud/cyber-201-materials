@@ -32,6 +32,7 @@ fi
 directory="byuieast"
 
 rm build.sh
+rm buildwest.sh
 rm run.sh
 
 # Check if the directory exists
@@ -62,6 +63,7 @@ rm -fR bin/
 rm deleteeverything.sh
 rm terminate.sh
 rm addvm.sh
+rm addwestvm.sh
 rm -fR newvm/ 
 
 # Replace the instance names in the array with the actual names of your instances
