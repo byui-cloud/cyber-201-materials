@@ -126,7 +126,7 @@ def main():
     errors = static_checks(opts.live)
     if opts.launcher_errors:
         for script, (target, data) in LAUNCHERS.items():
-            phases = ('download', 'init', 'apply') if script.startswith('build') else ('download', 'apply')
+            phases = ('download', 'init', 'plan', 'apply') if script.startswith('build') else ('download', 'apply')
             for phase in phases:
                 if error := simulated_failure(script, target, data, phase):
                     errors.append(error)
