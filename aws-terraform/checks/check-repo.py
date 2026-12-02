@@ -34,6 +34,10 @@ def static_checks(live):
     actual_top = {path.name for path in ROOT.iterdir() if path.is_file()}
     if actual_top != expected_top:
         errors.append(f'Unexpected top-level file layout: {sorted(actual_top)}')
+    # Build launchers also construct download URLs from their base variable.
+    for script in sorted(ROOT.glob('build*.sh')):
+        targets.update(re.findall(r'\$base/([a-zA-Z0-9_./-]+\.(?:sh|tf))\b',
+                                  script.read_text()))
     targets.update(('scripts/maintenance/fixnat.sh', 'scripts/maintenance/removenat.sh'))
     for target in sorted(targets):
         if not (ROOT / target).is_file():
@@ -85,8 +89,9 @@ case "$name" in
     esac
     ;;
   terraform)
+    if [[ $1 == -chdir=* ]]; then shift; fi
     printf '%s\n' "$1" >> "$MOCK_LOG"
-    if [[ $MOCK_PHASE == apply && $1 == apply ]]; then
+    if [[ $MOCK_PHASE == "$1" ]]; then
       exit 42
     fi
     ;;
@@ -106,8 +111,8 @@ esac
         done = subprocess.run(['/bin/bash', str(ROOT / script)], input=data, text=True,
                               cwd=work, env=env, capture_output=True, timeout=10)
         events = log.read_text().splitlines()
-        injected = ('download_failed' if phase == 'download' else 'apply') in events
-        continued = 'runner' in events or (phase == 'download' and 'apply' in events)
+        injected = ('download_failed' if phase == 'download' else phase) in events
+        continued = 'runner' in events or (phase != 'apply' and 'apply' in events)
         if not injected or continued or done.returncode == 0 or 'unexpected_command' in events:
             return f'{script}: {phase} failure did not stop cleanly (exit {done.returncode}; events: {", ".join(events)})'
         return None
@@ -121,7 +126,8 @@ def main():
     errors = static_checks(opts.live)
     if opts.launcher_errors:
         for script, (target, data) in LAUNCHERS.items():
-            for phase in ('download', 'apply'):
+            phases = ('download', 'init', 'apply') if script.startswith('build') else ('download', 'apply')
+            for phase in phases:
                 if error := simulated_failure(script, target, data, phase):
                     errors.append(error)
     for error in errors:

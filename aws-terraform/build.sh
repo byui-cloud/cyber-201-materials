@@ -1,27 +1,36 @@
 #!/bin/bash
-# Installs terraform, creates a folder, and deploys an EC2 AWS Linux DCV server
-# Give execute permissions to this file and run it:
-#  curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/build.sh && chmod a+x build.sh && ./build.sh
-# git clone https://github.com/tfutils/tfenv.git ~/.tfenv
-# mkdir ~/bin
-# ln -s ~/.tfenv/bin/* ~/bin/
-# tfenv install
-# tfenv use
-sudo yum install -y yum-utils
-sudo yum-config-manager --add-repo https://rpm.releases.hashicorp.com/AmazonLinux/hashicorp.repo
-sudo yum -y install terraform
+set -e
+# Download and run this launcher from a fresh working directory.
+# curl -fLO https://byui-cloud.github.io/cyber-201-materials/aws-terraform/build.sh && chmod a+x build.sh && ./build.sh
+trap 'echo "Build stopped. If byuieast exists, keep it available for inspection or cleanup." >&2' ERR
 
-# Next get the terminate.sh file to delete everything when done
-# Give execute permissions to this file: chmod a+x terminate.sh
-curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/scripts/maintenance/terminate.sh && chmod a+x terminate.sh
+base="https://byui-cloud.github.io/cyber-201-materials/aws-terraform"
+lab_dir=byuieast
 
-#Script to add more vms later
-curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/scripts/addons/addvm.sh && chmod a+x addvm.sh
+existing_lab() {
+    echo "Cannot start a new lab: $lab_dir already exists in this directory." >&2
+    echo "Inspect it with terraform -chdir=byuieast state list, or start in a different parent directory." >&2
+    echo "Do not delete the folder if it contains Terraform state for live resources." >&2
+}
 
-mkdir byuieast
-cd byuieast
+# Refuse to touch an existing lab, even if the path is a file or broken symlink.
+if [[ -e "$lab_dir" || -L "$lab_dir" ]]; then
+    existing_lab
+    exit 1
+fi
 
-read -p "Choose the type of servers to deploy:
+download() (
+    url=$1
+    dest=$2
+    temp=$(mktemp "${dest}.download.XXXXXX")
+    trap 'rm -f -- "$temp"' EXIT
+    curl -fsSL -o "$temp" -- "$url"
+    [[ -s "$temp" ]] || { echo "Download was empty: $url" >&2; exit 1; }
+    if [[ ${3:-} == yes ]]; then chmod a+x "$temp"; fi
+    mv -- "$temp" "$dest"
+)
+
+read -r -p "Choose the type of servers to deploy:
 1. AWS Linux
 2. Ubuntu Server
 3. AWS Linux DCV and another VM with JuiceBox
@@ -41,11 +50,11 @@ case $tf_option in
         ;;
     4)
         tf_file="https://byui-cloud.github.io/cyber-201-materials/aws-terraform/terraform/standalone/mainawslinuxwithrdsmysql.tf"
-        ;;        
+        ;;
     5)
         echo "Look at some .tf files listed here: https://github.com/byui-cloud/cyber-201-materials/tree/main/aws-terraform"
         echo "ex: https://byui-cloud.github.io/cyber-201-materials/aws-terraform/terraform/standalone/maindebian.tf (user: admin)"
-        read -p "Enter the URL to a .tf file: " tf_file
+        read -r -p "Enter the URL to a .tf file: " tf_file
         ;;
     *)
         echo "Error: Invalid option. Please select a valid option."
@@ -53,22 +62,33 @@ case $tf_option in
         ;;
 esac
 
-curl -O $tf_file
-terraform init
-terraform apply -auto-approve
+tf_name=${tf_file##*/}
+if [[ ! $tf_name =~ ^[A-Za-z0-9_.-]+\.tf$ ]]; then
+    echo "Use a direct URL to a .tf file." >&2
+    exit 1
+fi
+if ! mkdir -- "$lab_dir"; then
+    echo "Could not create $lab_dir. Check whether it exists or the parent directory is writable." >&2
+    exit 1
+fi
 
-cd ..
+if ! command -v terraform >/dev/null 2>&1; then
+    sudo yum install -y yum-utils
+    sudo yum-config-manager --add-repo https://rpm.releases.hashicorp.com/AmazonLinux/hashicorp.repo
+    sudo yum -y install terraform
+fi
 
-# Download the script to connect via ssh and give execute permissions to this file: chmod a+x run.sh
-curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/scripts/helpers/run.sh && chmod a+x run.sh
+download "$base/scripts/maintenance/terminate.sh" terminate.sh yes
+download "$base/scripts/addons/addvm.sh" addvm.sh yes
+download "$base/scripts/helpers/run.sh" run.sh yes
+download "$tf_file" "$lab_dir/$tf_name"
 
-# Download the file to remove the nat (It costs a lot per day for a NAT)
-# The NAT allows you to download items from the internet on the internal juice shop
-# curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/scripts/maintenance/removenat.sh && chmod a+x removenat.sh
+# Apply shows the plan and requires Terraform's interactive yes before any changes.
+terraform -chdir="$lab_dir" init
+terraform -chdir="$lab_dir" apply -input=true -auto-approve=false
 
-echo "Run ./terminate.sh when you are done to delete everything and save your budget." 
-echo "If you have trouble connecting, wait a minute and try ./run.sh again."
-read -n 1 -s -r -p $'\nPress any key to connect to the instance/VM (./run.sh) or CTRL + C to stop...'
-
-# Next run the run.sh file to connect to the servers
-./run.sh
+echo "When finished, run ./terminate.sh from this directory to destroy the lab."
+if read -r -n 1 -p $'\nPress any key to connect (./run.sh) or Ctrl+C to stop...'; then
+    printf '\n'
+    ./run.sh
+fi
