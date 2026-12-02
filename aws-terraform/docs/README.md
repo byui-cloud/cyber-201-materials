@@ -6,7 +6,7 @@ See the [file catalog](FILE-CATALOG.md) for the role of each template and script
 
 ## Deploy from the AWS lab shell
 
-From a fresh working directory in your assigned AWS lab, run one of the following in Cloudshell in the North Virigina region:
+From a fresh working directory in your assigned AWS lab, run one of the following in CloudShell in the N. Virginia region:
 
 ```bash
 curl -O https://byui-cloud.github.io/cyber-201-materials/aws-terraform/build.sh && chmod a+x build.sh && ./build.sh
@@ -22,7 +22,7 @@ The build.sh let's you choose a few options of servers to deploy. The build201.s
 3- An AWS Linux NAT server so that the internal VM with juicebox can install things from the internet.\
 After either script, you can also run ./addvm.sh to add some additional VMS. 
 
-For the standalone Ubuntu Server lab, choose **2. Ubuntu Server** when prompted. The launcher runs `terraform apply -auto-approve` and creates AWS resources. If you only want to preview changes, use the plan-only steps below instead.
+For the standalone Ubuntu Server lab, choose **2. Ubuntu Server** when prompted. The build scripts show the Terraform plan before creating anything. Review it and type `yes` only if you want to proceed. If `byuieast` already exists, the build stops without changing it. Inspect the existing lab with `terraform -chdir=byuieast state list` or use a different parent directory for a new lab.
 
 ## Current AMIs for the standard OS templates
 
@@ -45,7 +45,7 @@ terraform init
 terraform plan
 ```
 
-The `build*.sh` and add-on launchers run `terraform apply -auto-approve`, so don't use them just to preview changes. Review the plan before applying, especially in an existing lab: changing an AMI can replace an instance. If you downloaded a template before these updates, download a fresh copy before testing.
+The main build scripts prompt for approval; the add-on launchers still apply automatically. Use the commands above for a plan-only workflow. Review the plan before applying, especially in an existing lab: changing an AMI can replace an instance. If you downloaded a template before these updates, download a fresh copy before testing.
 
 **Verification:** The updated copies passed Terraform syntax and initialization checks. A local provider startup restriction prevented full plans from completing. EC2 boot and access in AWS Academy have not been verified.
 
@@ -56,3 +56,16 @@ From the same directory where you ran the regional build script you can run `./a
 After Terraform succeeds, the launcher shows the public IPv4 address and the command to retrieve the Administrator password. Run that command from the directory with `private_key.pem`. If the password is not ready, wait a few minutes and retry. Connect directly to the displayed address in your Remote Desktop client as `Administrator`; no SSH tunnel is needed.
 
 These short-lived lab VMs allow TCP 3389 from any IPv4 address. Do not store sensitive data on them, and stop or destroy them when the lab is done. A public IPv4 address can change after a stop and start.
+
+## Destroy the lab when you finish
+
+Use the same AWS lab account and CloudShell region you used to deploy. Go to the original working directory that contains `byuieast` (do not run the script from inside `byuieast`). Download a fresh copy of the [cleanup script](../scripts/maintenance/terminate.sh), even if you already have an older copy:
+
+```bash
+curl -fLo terminate.sh https://byui-cloud.github.io/cyber-201-materials/aws-terraform/scripts/maintenance/terminate.sh
+bash terminate.sh
+```
+
+Type lowercase `y` only after confirming you are in the right lab. This destroys resources Terraform manages in that lab, including any Windows add-on, and then deletes the local lab folder and generated keys. If Terraform reports an error, keep `byuieast` and its state, fix the error, and rerun the script. Don't delete the folder by hand while resources still exist.
+
+Check the AWS console afterward in the lab's region for any resources you created outside Terraform. The script cannot clean those up.
