@@ -83,14 +83,8 @@ download "$base/scripts/addons/addvm.sh" addvm.sh yes
 download "$base/scripts/helpers/run.sh" run.sh yes
 download "$tf_file" "$lab_dir/$tf_name"
 
-# Show the plan, then apply exactly that plan without prompting.
 terraform -chdir="$lab_dir" init
-plan_dir=$(mktemp -d /tmp/cyber201-plan.XXXXXX)
-trap 'rm -rf -- "$plan_dir"' EXIT
-terraform -chdir="$lab_dir" plan -input=false -out="$plan_dir/lab.tfplan"
-terraform -chdir="$lab_dir" apply -input=false "$plan_dir/lab.tfplan"
-rm -rf -- "$plan_dir"
-trap - EXIT
+terraform -chdir="$lab_dir" apply -input=false -auto-approve
 
 echo "When finished, run ./terminate.sh from this directory to destroy the lab."
 if read -r -n 1 -p $'\nPress any key to connect (./run.sh) or Ctrl+C to stop...'; then

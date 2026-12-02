@@ -22,7 +22,7 @@ The build.sh let's you choose a few options of servers to deploy. The build201.s
 3- An AWS Linux NAT server so that the internal VM with juicebox can install things from the internet.\
 After either script, you can also run ./addvm.sh to add some additional VMS. 
 
-For the standalone Ubuntu Server lab, choose **2. Ubuntu Server** when prompted. The build scripts show the Terraform plan and then apply it automatically, without asking for confirmation. If `byuieast` already exists, the build stops without changing it. Inspect the existing lab with `terraform -chdir=byuieast state list` or use a different parent directory for a new lab.
+For the standalone Ubuntu Server lab, choose **2. Ubuntu Server** when prompted. The build scripts run Terraform apply automatically, without asking for confirmation. If `byuieast` already exists, the build stops without changing it. Inspect the existing lab with `terraform -chdir=byuieast state list` or use a different parent directory for a new lab.
 
 ## Current AMIs for the standard OS templates
 
