@@ -16,7 +16,7 @@ LAUNCHERS = {
     'build201.sh': ('mainbastionjuiceboxeast.tf', 'x'),
     'buildwest.sh': ('mainbastionjuiceboxwest.tf', 'x'),
     'scripts/addons/addvm.sh': ('ubuntu.tf', '2\nx'),
-    'scripts/addons/addwestvm.sh': ('ubuntuwest.tf', '2\nx'),
+    'scripts/addons/addwestvm.sh': ('ubuntuwest.tf', '1\nx'),
 }
 
 
@@ -61,11 +61,18 @@ def simulated_failure(script, target, data, phase):
         bin_dir.mkdir()
         if Path(script).name.startswith('add'):
             (work / 'byuieast').mkdir()
+            region = 'west' if Path(script).name == 'addwestvm.sh' else 'east'
+            (work / 'byuieast' / f'mainbastionjuicebox{region}.tf').touch()
         stub = bin_dir / 'stub'
         stub.write_text(r'''#!/bin/bash
 name=${0##*/}
 case "$name" in
   curl)
+    out=''
+    while (( $# > 1 )); do
+      if [[ $1 == -o ]]; then out=$2; shift; fi
+      shift
+    done
     asset=${!#}
     asset=${asset##*/}
     if [[ $MOCK_PHASE == download && $asset == "$MOCK_TARGET" ]]; then
@@ -73,8 +80,8 @@ case "$name" in
       exit 22
     fi
     case "$asset" in
-      *.sh) printf '#!/bin/bash\nprintf "runner\\n" >> "$MOCK_LOG"\n' > "$asset" ;;
-      *.tf) : > "$asset" ;;
+      *.sh) printf '#!/bin/bash\nprintf "runner\\n" >> "$MOCK_LOG"\n' > "${out:-$asset}" ;;
+      *.tf) echo "# mock template" > "${out:-$asset}" ;;
     esac
     ;;
   terraform)

@@ -43,8 +43,10 @@ The `build*.sh` and add-on launchers run `terraform apply -auto-approve`, so don
 
 **Verification:** The updated copies passed Terraform syntax and initialization checks. A local provider startup restriction prevented full plans from completing. EC2 boot and access in AWS Academy have not been verified.
 
-### Oregon Windows Server add-on
+### Windows Server add-ons
 
-Run `./addwestvm.sh` from the same directory where you ran `buildwest.sh`, then select **3. Windows Server West**. The template resolves the current AWS-published Windows Server 2025 Full Base AMI in `us-west-2` via Systems Manager and uses `t3.small`. This needs permission to read the public AMI parameter.
+From the same directory where you ran the regional build script, choose **3. Windows Server** in `./addvm.sh` for Virginia or **2. Windows Server West** in `./addwestvm.sh` for Oregon. Both use the regional AWS-published Windows Server 2025 Full Base AMI on `t3.small`. The lab account needs permission to read the public AMI parameter in Systems Manager.
 
-After Terraform succeeds, the launcher prints the command to retrieve the Administrator password and the SSH tunnel command. Run the tunnel on the computer running your Remote Desktop client, using a local copy of the lab key. Keep that terminal open and connect to `127.0.0.1:13389` as `Administrator`. Public RDP is not enabled. If the password is not available yet, wait a few minutes and retry.
+After Terraform succeeds, the launcher shows the public IPv4 address and the command to retrieve the Administrator password. Run that command from the directory with `private_key.pem`. If the password is not ready, wait a few minutes and retry. Connect directly to the displayed address in your Remote Desktop client as `Administrator`; no SSH tunnel is needed.
+
+These short-lived lab VMs allow TCP 3389 from any IPv4 address. Do not store sensitive data on them, and stop or destroy them when the lab is done. A public IPv4 address can change after a stop and start.

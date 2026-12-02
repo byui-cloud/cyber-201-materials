@@ -46,18 +46,15 @@ mv -- "$tmp_file" "$tf_name"
 trap - EXIT
 terraform apply -auto-approve
 
-if [[ $tf_option == 3 ]]; then
+if [[ $tf_option == 2 ]]; then
     windows_id=$(terraform output -raw windows_west_instance_id)
-    windows_ip=$(terraform output -raw windows_west_private_ip)
-    bastion_ip=$(terraform output -raw windows_west_bastion_public_ip)
+    windows_ip=$(terraform output -raw windows_west_public_ip)
     cat <<EOF
 Get the Administrator password from the directory containing your lab key:
-  aws ec2 get-password-data --region us-west-2 --instance-id $windows_id --priv-launch-key private_key.pem
+  aws ec2 get-password-data --region us-west-2 --instance-id $windows_id --priv-launch-key private_key.pem --query PasswordData --output text
 
-On the computer running your Remote Desktop client, open this SSH tunnel:
-  ssh -i private_key.pem -N -o ExitOnForwardFailure=yes -L 127.0.0.1:13389:$windows_ip:3389 ec2-user@$bastion_ip
-
-Keep the tunnel open. In Remote Desktop, connect to 127.0.0.1:13389 as Administrator.
+In Remote Desktop, connect to $windows_ip:3389 as Administrator. No SSH tunnel is required.
+This lab allows RDP from any IPv4 address. Shut down or destroy the VM when finished.
 EOF
     exit 0
 fi
