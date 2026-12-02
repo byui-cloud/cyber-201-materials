@@ -49,9 +49,9 @@ The `build*.sh` and add-on launchers run `terraform apply -auto-approve`, so don
 
 **Verification:** The updated copies passed Terraform syntax and initialization checks. A local provider startup restriction prevented full plans from completing. EC2 boot and access in AWS Academy have not been verified.
 
-### Windows Server add-ons
+### Windows Server and Other add-ons
 
-From the same directory where you ran the regional build script, choose **3. Windows Server** in `./addvm.sh` for Virginia or **2. Windows Server West** in `./addwestvm.sh` for Oregon. Both use the regional AWS-published Windows Server 2025 Full Base AMI on `t3.small`. The lab account needs permission to read the public AMI parameter in Systems Manager.
+From the same directory where you ran the regional build script you can run `./addvm.sh` (`./addwestvm.sh` for Oregon) and choose a server or the **Windows Server**. Both use the regional AWS-published Windows Server 2025 Full Base AMI on `t3.small`.
 
 After Terraform succeeds, the launcher shows the public IPv4 address and the command to retrieve the Administrator password. Run that command from the directory with `private_key.pem`. If the password is not ready, wait a few minutes and retry. Connect directly to the displayed address in your Remote Desktop client as `Administrator`; no SSH tunnel is needed.
 
