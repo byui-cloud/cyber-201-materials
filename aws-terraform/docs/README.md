@@ -22,7 +22,7 @@ The build.sh let's you choose a few options of servers to deploy. The build201.s
 3- An AWS Linux NAT server so that the internal VM with juicebox can install things from the internet.\
 After either script, you can also run ./addvm.sh to add some additional VMS. 
 
-For the standalone Ubuntu Server lab, choose **2. Ubuntu Server** when prompted. The build scripts show the Terraform plan before creating anything. Review it and type `yes` only if you want to proceed. If `byuieast` already exists, the build stops without changing it. Inspect the existing lab with `terraform -chdir=byuieast state list` or use a different parent directory for a new lab.
+For the standalone Ubuntu Server lab, choose **2. Ubuntu Server** when prompted. The build scripts show the Terraform plan and then apply it automatically, without asking for confirmation. If `byuieast` already exists, the build stops without changing it. Inspect the existing lab with `terraform -chdir=byuieast state list` or use a different parent directory for a new lab.
 
 ## Current AMIs for the standard OS templates
 
@@ -45,7 +45,7 @@ terraform init
 terraform plan
 ```
 
-The main build scripts prompt for approval; the add-on launchers still apply automatically. Use the commands above for a plan-only workflow. Review the plan before applying, especially in an existing lab: changing an AMI can replace an instance. If you downloaded a template before these updates, download a fresh copy before testing.
+Both the main build scripts and the add-on launchers apply automatically. To preview without creating or changing resources, use the commands above instead of a launcher. Review the plan before applying, especially in an existing lab: changing an AMI can replace an instance. If you downloaded a template before these updates, download a fresh copy before testing.
 
 **Verification:** The updated copies passed Terraform syntax and initialization checks. A local provider startup restriction prevented full plans from completing. EC2 boot and access in AWS Academy have not been verified.
 
