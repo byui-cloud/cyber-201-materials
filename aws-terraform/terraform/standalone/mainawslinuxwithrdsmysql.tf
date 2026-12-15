@@ -158,7 +158,7 @@ resource "aws_db_instance" "myinstance" {
   identifier         = "myrdsinstance"
   allocated_storage  = 20
   engine_version     = "8.4"
-  instance_class     = "db.t2.micro"
+  instance_class     = "db.t3.micro"
   username           = "admin"
   password           = "password"
   vpc_security_group_ids = [aws_security_group.rds_sg.id]
